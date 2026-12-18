@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.1 — 2026-12-18
+
+- Compatibility: declare DeepSeek Harness `0.3.0-rc.4` support in `engines.dsh` (append `>=0.3.0-0 <0.4.0-0`; existing clause kept), add the README verification stamp (`dsh-v0.3.0-rc.4` / 2026-12-18), and refresh the running-verification note for the 2026-12-18 rerun (27/27 tests).
+- Add this changelog to the package; no runtime or matching behavior change.
+
+## 0.1.0 — 2026-12-14
+
+- Initial MVP: host-only `sanctions_screen` tool for user-supplied sanctions/restricted-list name screening (offline normalization, candidate matches, false-positive hints, list audit metadata); zero runtime dependencies.

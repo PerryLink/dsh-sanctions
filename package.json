@@ -1,6 +1,6 @@
 {
   "name": "dsh-sanctions",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "制裁/受限清单名称预检（用户提供清单；离线归一化匹配与误报复核提示，仅作名称筛查预检，不构成合规结论）",
   "type": "module",
   "main": "./index.js",
@@ -14,6 +14,7 @@
     "lib",
     "cordis.patch.yml",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "dsh": {
@@ -24,7 +25,7 @@
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.1-0 <0.4.0-0"
+    "dsh": ">=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0"
   },
   "scripts": {
     "check": "node --test tests/*.test.mjs",

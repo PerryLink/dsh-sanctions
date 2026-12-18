@@ -340,7 +340,7 @@ test('unmatched list entries and aliases are not echoed through the tool', async
 test('manifest, exports, bundle patch, files and README claims are coherent', async () => {
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
   assert.equal(pkg.name, 'dsh-sanctions')
-  assert.equal(pkg.version, '0.1.0')
+  assert.equal(pkg.version, '0.1.1')
   assert.equal(pkg.license, 'Apache-2.0')
   assert.equal(pkg.type, 'module')
   assert.equal(pkg.main, './index.js')
@@ -351,7 +351,7 @@ test('manifest, exports, bundle patch, files and README claims are coherent', as
   })
   assert.deepEqual(pkg.dsh, { manifestVersion: 1, bundle: { patch: './cordis.patch.yml' } })
   assert.equal(pkg.engines.node, '^22.19.0 || >=24.0.0')
-  assert.equal(pkg.engines.dsh, '>=0.2.1-0 <0.4.0-0')
+  assert.equal(pkg.engines.dsh, '>=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0')
   assert.match(pkg.scripts.test, /node --test/)
   assert.match(pkg.scripts.check, /node --test/)
   // Zero runtime dependencies (and no dev/peer deps needed for node --test).
