@@ -4,6 +4,7 @@
 
 - Compatibility: declare DeepSeek Harness `0.3.0-rc.4` support in `engines.dsh` (append `>=0.3.0-0 <0.4.0-0`; existing clause kept), add the README verification stamp (`dsh-v0.3.0-rc.4` / 2026-12-18), and refresh the running-verification note for the 2026-12-18 rerun (27/27 tests).
 - Add this changelog to the package; no runtime or matching behavior change.
+- 2026-12-19: first npm publication of `dsh-sanctions@0.1.1` (manual npm token, **no provenance**); add `README-en.md`, an explicit security/permissions/telemetry section, npm/tarball install notes and temporary-profile smoke evidence. Runtime and matching behavior are unchanged.
 
 ## 0.1.0 — 2026-12-14
 
