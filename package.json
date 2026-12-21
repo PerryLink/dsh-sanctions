@@ -1,18 +1,23 @@
 {
   "name": "dsh-sanctions",
   "version": "0.1.1",
-  "description": "制裁/受限清单名称预检（用户提供清单；离线归一化匹配与误报复核提示，仅作名称筛查预检，不构成合规结论）",
+  "description": "Offline sanctions and restricted-list name pre-screening for DeepSeek Harness: deterministic normalization, alias matching, and false-positive review hints over user-supplied lists. Screening aid only — not legal or compliance advice.",
   "type": "module",
   "main": "./index.js",
+  "icon": "./icon.svg",
   "exports": {
     ".": "./index.js",
     "./lib/sanctions.mjs": "./lib/sanctions.mjs",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
   "files": [
     "index.js",
     "lib",
     "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
     "README.md",
     "README-en.md",
     "CHANGELOG.md",

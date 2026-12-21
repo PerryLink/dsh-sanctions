@@ -55,6 +55,15 @@ dsh plugin --profile web add ./dsh-sanctions-0.1.1.tgz
 - 无 Client/UI 入口、无 icon / `locale/*.json` 显示元数据：插件列表会回退到包名/描述/默认图标，显示效果**未验证**。
 - 无 `Config` schema；`apply(ctx)` 注册工具 `sanctions_screen`，不提供额外服务。
 
+### 运行时开销与权限速览
+
+| 维度 | 声明与边界 |
+|---|---|
+| **挂载组件** | 1 个宿主工具（`sanctions_screen`）；纯 JS ESM host-only，无 UI、无 CLI、零运行时依赖 |
+| **权限与隔离** | 纯内存计算，不落盘、不写日志、不写 `$DSH_HOME`；清单数据完全由用户显式传入 |
+| **外联与网络** | 零外联；不抓取也不内置任何官方制裁清单，`list.source` 仅原样回显用于审计 |
+| **模型与上下文开销** | 0 模型调用；离线确定性归一化/别名/token 匹配（可选 Levenshtein 默认关闭），仅作名称筛查预检，不构成合规结论 |
+
 ## 工具：`sanctions_screen`
 
 参数：

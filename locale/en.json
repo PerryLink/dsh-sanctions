@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sanctions Pre-Screen",
+    "description": "Offline sanctions and restricted-list name pre-screening for DeepSeek Harness over user-supplied lists. Deterministic matching only — not legal or compliance advice."
+  }
+}

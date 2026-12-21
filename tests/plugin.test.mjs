@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
@@ -347,6 +347,8 @@ test('manifest, exports, bundle patch, files and README claims are coherent', as
   assert.deepEqual(pkg.exports, {
     '.': './index.js',
     './lib/sanctions.mjs': './lib/sanctions.mjs',
+    './locale/*.json': './locale/*.json',
+    './icon': './icon.svg',
     './package.json': './package.json',
   })
   assert.deepEqual(pkg.dsh, { manifestVersion: 1, bundle: { patch: './cordis.patch.yml' } })
@@ -367,7 +369,14 @@ test('manifest, exports, bundle patch, files and README claims are coherent', as
     assert.ok(existsSync(fileURLToPath(new URL(`../${file}`, import.meta.url))), `${file} must exist`)
   }
   for (const file of pkg.files) {
-    assert.ok(existsSync(fileURLToPath(new URL(`../${file}`, import.meta.url))), `package.json files entry ${file} must exist`)
+    if (file.includes('*')) {
+      const [dir, pattern] = file.split('/')
+      const matcher = new RegExp(`^${pattern.replaceAll('.', '\\.').replaceAll('*', '.*')}$`)
+      const names = readdirSync(fileURLToPath(new URL(`../${dir}`, import.meta.url)))
+      assert.ok(names.some((name) => matcher.test(name)), `package.json files glob ${file} must match at least one file`)
+    } else {
+      assert.ok(existsSync(fileURLToPath(new URL(`../${file}`, import.meta.url))), `package.json files entry ${file} must exist`)
+    }
   }
 
   const patch = await readFile(new URL('../cordis.patch.yml', import.meta.url), 'utf8')
