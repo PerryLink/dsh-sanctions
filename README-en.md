@@ -1,6 +1,6 @@
 # dsh-sanctions
 
-Sanctions/restricted-list **name pre-screening** plugin for DeepSeek Harness. Minimal-core MVP version **0.1.1** · Apache-2.0 · host-only · pure ESM JavaScript, no build step, **zero runtime dependencies**.
+Sanctions/restricted-list **name pre-screening** plugin for DeepSeek Harness. Minimal-core MVP version **0.1.2** · Apache-2.0 · host-only · pure ESM JavaScript, no build step, **zero runtime dependencies**.
 
 > **Community plugin — not affiliated with DeepSeek.** DeepSeek and DeepSeek Harness are names of their respective owners.
 >
@@ -13,7 +13,7 @@ Sanctions/restricted-list **name pre-screening** plugin for DeepSeek Harness. Mi
 > **Status (2026-12-19):** `npm test` **27/27 pass**; **no CLI** (no `bin/`, only the `sanctions_screen` tool); temporary-profile install/uninstall smoke succeeded, but activation/invocation inside a running DSH profile is **unverified**; no icon/locale metadata.
 
 - Chinese README: [README.md](README.md)
-- npm: [`dsh-sanctions@0.1.1`](https://www.npmjs.com/package/dsh-sanctions) — first published 2026-12-19 with a manual npm token (**no provenance / OIDC attestation**)
+- npm: [`dsh-sanctions@0.1.2`](https://www.npmjs.com/package/dsh-sanctions) — first published 2026-12-19 with a manual npm token (**no provenance / OIDC attestation**)
 - GitHub: <https://github.com/PerryLink/dsh-sanctions>
 - Verified against DeepSeek Harness `0.3.0-rc.4` (2026-12-18); see [Verification](#verification)
 
@@ -39,7 +39,7 @@ Uses a **user-provided** list snapshot to perform offline, deterministic, normal
 ## Install
 
 ```sh
-# npm channel (0.1.1)
+# npm channel (0.1.2)
 dsh plugin --profile web add dsh-sanctions
 
 # local tarball channel
@@ -139,7 +139,7 @@ Scale limits (exceeding returns an error): entries ≤ `20000`, queries ≤ `200
 - **Permissions:** no host permission service or capability requested; tool invocation is governed by the host's tool policy/approval layer. No access control or masking built in.
 - **Data / privacy:** tool arguments and results (including list and query names) enter the DSH session record persisted by the host. Use de-identified or synthetic names where possible; the plugin does not redact or encrypt.
 - **Not official / not certified:** community plugin, **not** a DeepSeek official plugin, not reviewed, certified or audited by DeepSeek, and not an official listing. Not a compliance product or legal advice.
-- **Supply chain:** Apache-2.0, zero runtime dependencies, no build step, no install scripts. First npm publication (`0.1.1`) made manually with an npm token, **no provenance**.
+- **Supply chain:** Apache-2.0, zero runtime dependencies, no build step, no install scripts. First npm publication (`0.1.2`) made manually with an npm token, **no provenance**.
 
 ## Known limits and risks
 
@@ -159,7 +159,7 @@ node --test tests/*.test.mjs   # or npm test
 
 Coverage (`node --test`, no third-party dependencies): normalization; `exact`/`normalized`/`alias`/`token`/`fuzzy` and priority; unmatched results and country hints; same-name different country/program; multiple candidates; common-word/single-char hints; validation and scale limits; deterministic time, input immutability, data minimization; output schema/DSH subset; Markdown/JSON rendering; Cordis registration/cleanup; manifest/patch/README coherence.
 
-2026-12-19: npm first publication of `0.1.1`; temporary-profile install/uninstall smoke and `dsh --profile smoke --dump-config` composition on DSH `0.3.0-rc.4` succeeded.
+2026-12-19: npm first publication of `0.1.2`; temporary-profile install/uninstall smoke and `dsh --profile smoke --dump-config` composition on DSH `0.3.0-rc.4` succeeded.
 
 **Unverified:** running DSH profile activation/invocation, Plugin Manager display, real list data/policy outcomes, performance benchmarks, other DSH versions and 0.3.0 final.
 

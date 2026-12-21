@@ -1,6 +1,6 @@
 # dsh-sanctions
 
-DeepSeek Harness 的**制裁/受限清单名称预检**插件（最小核 MVP `0.1.1`，host-only、纯 JS ESM、无构建、**零运行时依赖**）。
+DeepSeek Harness 的**制裁/受限清单名称预检**插件（最小核 MVP `0.1.2`，host-only、纯 JS ESM、无构建、**零运行时依赖**）。
 
 > **声明 / Disclaimer**
 > - 本项目是 PerryLink 社区插件，**与 DeepSeek 官方无关联（not affiliated with DeepSeek）**。DeepSeek、DeepSeek Harness 等名称归其各自权利人所有。许可证：Apache-2.0。
@@ -10,7 +10,7 @@ DeepSeek Harness 的**制裁/受限清单名称预检**插件（最小核 MVP `0
 >
 > **当前验证状态（2026-12-19）**：`npm test` **27/27 通过**；**不提供 CLI**（无 `bin/`、无独立命令，仅工具 `sanctions_screen`）；临时 profile 安装/卸载 smoke 通过，**未在运行中的 DSH profile 中激活/调用验证**；无 icon/locale 显示元数据。
 >
-> **npm 发布状态（2026-12-19）**：已发布 [`dsh-sanctions@0.1.1`](https://www.npmjs.com/package/dsh-sanctions)（首次发布，手工 token，**无 npm provenance / OIDC 证明**）；GitHub tag/Release 为 `v0.1.1`。英文说明见 [README-en.md](README-en.md)。
+> **npm 发布状态（2026-12-19）**：已发布 [`dsh-sanctions@0.1.2`](https://www.npmjs.com/package/dsh-sanctions)（首次发布，手工 token，**无 npm provenance / OIDC 证明**）；GitHub tag/Release 为 `v0.1.2`。英文说明见 [README-en.md](README-en.md)。
 
 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
@@ -38,7 +38,7 @@ DeepSeek Harness 的**制裁/受限清单名称预检**插件（最小核 MVP `0
 ## 安装与启用（临时 profile smoke 通过；真实 DSH GUI 未验证）
 
 ```sh
-# npm 渠道（0.1.1）
+# npm 渠道（0.1.2）
 dsh plugin --profile web add dsh-sanctions
 
 # 或本地 tarball 渠道
@@ -46,7 +46,7 @@ npm pack
 dsh plugin --profile web add ./dsh-sanctions-0.1.1.tgz
 ```
 
-2026-12-19：在临时 `DSH_HOME` 的临时 profile 中执行 `dsh plugin --profile smoke add ./dsh-sanctions-0.1.1.tgz` 安装成功（pnpm 输出 `+ dsh-sanctions 0.1.1`），并已卸载；`dsh --profile smoke --dump-config` 在 DSH `0.3.0-rc.4` 下成功把本包组合进 profile（`- id: dsh-sanctions`）。**真实 GUI 会话中的激活与工具调用仍未验证。**
+2026-12-19：在临时 `DSH_HOME` 的临时 profile 中执行 `dsh plugin --profile smoke add ./dsh-sanctions-0.1.1.tgz` 安装成功（pnpm 输出 `+ dsh-sanctions 0.1.2`），并已卸载；`dsh --profile smoke --dump-config` 在 DSH `0.3.0-rc.4` 下成功把本包组合进 profile（`- id: dsh-sanctions`）。**真实 GUI 会话中的激活与工具调用仍未验证。**
 
 本包是标准 DSH bundle：
 
@@ -253,7 +253,7 @@ dsh plugin --profile web add ./dsh-sanctions-0.1.1.tgz
 - **清单质量由用户负责**：本插件不内置、不联网、不校验官方来源与版本时效；清单中 `country`/`program` 的准确性与口径由用户提供的数据决定。
 - **非合规判定**：不评估所有权/控制、物项、最终用途、交易、许可证、地域或行业限制；不输出“命中/未命中 = 制裁/合规”的结论。
 - **性能**：纯同步、无缓存、无基准；`fuzzy=true` 时为大清单 × 多查询的二次复杂度（简单 Levenshtein），大规模数据请先在外部过滤或分批。
-- **运行验证**：2026-12-18 在 Node `v24.22.3` 下 `node --test` **27/27 通过**；`^22.19.0` 未实跑。`engines.dsh`（`>=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0`）经 semver 实测接受 `0.3.0-rc.4`、拒绝 `0.4.0-0`。2026-12-19 首次发布 npm `0.1.1`（手工 token，无 provenance）；临时 profile 安装/卸载 smoke 与 `dsh --profile smoke --dump-config`（DSH `0.3.0-rc.4`）通过。未在运行中的 DSH profile 激活/调用；无 icon/locale 显示元数据。
+- **运行验证**：2026-12-18 在 Node `v24.22.3` 下 `node --test` **27/27 通过**；`^22.19.0` 未实跑。`engines.dsh`（`>=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0`）经 semver 实测接受 `0.3.0-rc.4`、拒绝 `0.4.0-0`。2026-12-19 首次发布 npm `0.1.2`（手工 token，无 provenance）；临时 profile 安装/卸载 smoke 与 `dsh --profile smoke --dump-config`（DSH `0.3.0-rc.4`）通过。未在运行中的 DSH profile 激活/调用；无 icon/locale 显示元数据。
 
 ## 安全、权限与遥测
 
@@ -263,7 +263,7 @@ dsh plugin --profile web add ./dsh-sanctions-0.1.1.tgz
 - **权限**：不申请/调用宿主权限服务或文件/网络能力；工具是否可被调用由宿主的工具策略/审批层决定；本插件没有自己的访问控制或脱敏层。
 - **数据与隐私**：工具参数与结果（含清单名称、条目与查询名称）会进入 DSH 会话记录并由宿主持久化；请尽量使用脱敏或合成名称。本插件不做脱敏或加密。
 - **非官方与认证**：社区插件，**不是 DeepSeek 官方插件**，未经官方审核、认证或安全审计；不声称已进入官方市场或获得官方背书；不构成法律、制裁、出口管制或合规结论。
-- **依赖与构建**：Apache-2.0、零运行时依赖、无构建步骤、无安装脚本；`0.1.1` 首包为手工 token 发布，**无 provenance**。
+- **依赖与构建**：Apache-2.0、零运行时依赖、无构建步骤、无安装脚本；`0.1.2` 首包为手工 token 发布，**无 provenance**。
 
 ## 开发与测试
 
@@ -281,7 +281,7 @@ node --test tests/*.test.mjs   # 或 npm test
 - 确定性时间（`now` / `options.generatedAt`）、输入不被修改、重复运行一致、数据最小化（未命中条目不回显）。
 - 输出 schema 与 DSH 工具 schema 子集一致性、Markdown/JSON 渲染、Cordis 注册/清理、manifest/patch/README 一致性。
 
-2026-12-19：首次发布 npm `0.1.1`（手工 token，无 provenance）；临时 profile 安装/卸载 smoke 与 `dsh --profile smoke --dump-config`（DSH `0.3.0-rc.4`）通过。
+2026-12-19：首次发布 npm `0.1.2`（手工 token，无 provenance）；临时 profile 安装/卸载 smoke 与 `dsh --profile smoke --dump-config`（DSH `0.3.0-rc.4`）通过。
 
 ## 许可证
 

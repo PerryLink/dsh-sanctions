@@ -1,6 +1,6 @@
 {
   "name": "dsh-sanctions",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Offline sanctions and restricted-list name pre-screening for DeepSeek Harness: deterministic normalization, alias matching, and false-positive review hints over user-supplied lists. Screening aid only — not legal or compliance advice.",
   "type": "module",
   "main": "./index.js",
