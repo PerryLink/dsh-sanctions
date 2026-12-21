@@ -49,5 +49,9 @@
   "author": {
     "name": "PerryLink",
     "url": "https://github.com/PerryLink"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-sanctions#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-sanctions/issues"
   }
 }
