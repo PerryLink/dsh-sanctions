@@ -1,5 +1,5 @@
 # dsh-sanctions bundle layer: register the offline sanctions_screen tool row.
 # Host-only, pure JS, zero runtime dependencies; no config is required.
 - insert:
-    - id: dsh-sanctions
+    - id: perrylink-sanctions
       name: dsh-sanctions
