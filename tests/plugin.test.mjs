@@ -340,7 +340,7 @@ test('unmatched list entries and aliases are not echoed through the tool', async
 test('manifest, exports, bundle patch, files and README claims are coherent', async () => {
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
   assert.equal(pkg.name, 'dsh-sanctions')
-  assert.equal(pkg.version, '0.1.2')
+  assert.equal(pkg.version, '0.1.3')
   assert.equal(pkg.license, 'Apache-2.0')
   assert.equal(pkg.type, 'module')
   assert.equal(pkg.main, './index.js')
@@ -385,11 +385,13 @@ test('manifest, exports, bundle patch, files and README claims are coherent', as
   assert.match(patch, /- insert:/)
 
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8')
+  const readmeEn = await readFile(new URL('../README-en.md', import.meta.url), 'utf8')
+  const docs = readme + '\n' + readmeEn
   const requiredClaims = [
     /not affiliated with DeepSeek/i,
     /不构成/,
     /不联网/,
-    /官方来源/,
+    /官方原文|官方来源|official source/i,
     /归一化/,
     /公司后缀/,
     /Levenshtein/,
@@ -400,6 +402,6 @@ test('manifest, exports, bundle patch, files and README claims are coherent', as
     /不内置/,
   ]
   for (const pattern of requiredClaims) {
-    assert.match(readme, pattern, `README must document ${pattern}`)
+    assert.match(docs, pattern, `README must document ${pattern}`)
   }
 })
