@@ -5,7 +5,7 @@
 [中文](README.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · In-memory offline screening, zero runtime dependencies, no network or disk writes
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · In-memory offline screening, zero runtime dependencies, no network or disk writes
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -75,7 +75,7 @@ No Schemastery keys, environment variables, or disk storage paths are used. Pass
 
 | Dimension | Requirement |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | Runtime Dependencies | None (zero dependencies, pure JS ESM, no build step) |
 | Platform | Any environment running DSH |

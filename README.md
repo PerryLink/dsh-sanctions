@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · 纯内存离线计算、零运行时依赖、无网络请求、无落盘
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · 纯内存离线计算、零运行时依赖、无网络请求、无落盘
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -75,7 +75,7 @@ node --test tests/*.test.mjs
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | 运行时依赖 | 无（零运行时依赖、纯 JS ESM、无需构建） |
 | 平台 | 所有支持 DSH 的桌面与服务器环境 |
