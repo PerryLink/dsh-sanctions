@@ -32,7 +32,7 @@ dsh plugin --profile web add dsh-sanctions
       name: dsh-sanctions
 ```
 
-3. Run local tests:
+3. Run local tests, or try in chat: `Use sanctions_screen to screen these counterparty names against our local list snapshot and return a Markdown report with false-positive hints`:
 
 ```sh
 node --test tests/*.test.mjs

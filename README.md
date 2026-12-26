@@ -32,7 +32,7 @@ dsh plugin --profile web add dsh-sanctions
       name: dsh-sanctions
 ```
 
-3. 本地测试验证：
+3. 本地测试验证，或在对话中直接试一句：`用 sanctions_screen 对照这份本地清单快照预检交易对手方名单，输出 Markdown 报告与误报复核提示`：
 
 ```sh
 node --test tests/*.test.mjs
