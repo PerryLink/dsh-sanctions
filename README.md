@@ -5,12 +5,17 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯内存离线计算、零运行时依赖、无网络请求、无落盘
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯内存离线计算、零运行时依赖、无网络请求、无落盘
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
 > npm 累计下载量：**556**（2026-12-19 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-12-19:2026-12-21/dsh-sanctions)；npm 官方口径，含 CI/镜像/爬虫）
 <!-- /automd:npm-downloads -->
+
+
+### 装完后第一句试试
+
+> 使用 dsh-sanctions 对当前工作区执行一次快速检查并输出结构化摘要。
 
 ## 简介
 
@@ -39,6 +44,11 @@ node --test tests/*.test.mjs
 ```
 
 卸载命令：`dsh plugin --profile web remove dsh-sanctions`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -75,7 +85,7 @@ node --test tests/*.test.mjs
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
+| DeepSeek Harness | `>=0.4.0-rc.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | 运行时依赖 | 无（零运行时依赖、纯 JS ESM、无需构建） |
 | 平台 | 所有支持 DSH 的桌面与服务器环境 |

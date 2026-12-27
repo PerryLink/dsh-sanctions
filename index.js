@@ -210,7 +210,14 @@ function runScreen(input) {
 // Tool
 // ---------------------------------------------------------------------------
 
-function makeScreenTool() {
+function mergeSignals(fiberSignal, execSignal) {
+  const signals = [fiberSignal, execSignal].filter(Boolean)
+  if (signals.length === 0) return undefined
+  if (signals.length === 1) return signals[0]
+  return typeof AbortSignal.any === 'function' ? AbortSignal.any(signals) : signals[0]
+}
+
+function makeScreenTool(fiberSignal) {
   return {
     name: 'sanctions_screen',
     description: [
@@ -221,6 +228,7 @@ function makeScreenTool() {
       '每次查询都会返回 finding（未匹配时 matchType="none"）；hints 提示同名异国/异 program、常见普通词/单字、多个候选、相似度接近阈值等误报风险，不等于制裁命中。',
       'format=markdown（默认）返回 Markdown 预检报告；format=json 返回结构化 JSON。输入不落盘、不写日志；仅回显必要的查询名称与命中条目信息。',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: PARAMETERS_SCHEMA,
     output: {
       schema: OUTPUT_SCHEMA,
@@ -240,8 +248,10 @@ function makeScreenTool() {
         return [{ type: 'text', text: JSON.stringify(value, null, 2) }]
       },
     },
-    async execute(args) {
+    async execute(args, exec) {
       try {
+        const signal = mergeSignals(fiberSignal, exec?.signal)
+        if (signal?.aborted) return { ok: false, error: 'sanctions_screen aborted' }
         return runScreen(inputObject(args))
       } catch (error) {
         return { ok: false, error: errorText(error) }
@@ -259,7 +269,9 @@ function makeScreenTool() {
  * @param {object} ctx Cordis host plugin context (requires `tools`)
  */
 export function apply(ctx) {
-  const tool = makeScreenTool()
+  const fiberSignal = ctx?.fiber?.signal
+  if (fiberSignal?.aborted) return
+  const tool = makeScreenTool(fiberSignal)
   ctx.effect(() => {
     const dispose = ctx.tools.register(tool)
     return () => {
