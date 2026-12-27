@@ -340,7 +340,7 @@ test('unmatched list entries and aliases are not echoed through the tool', async
 test('manifest, exports, bundle patch, files and README claims are coherent', async () => {
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
   assert.equal(pkg.name, 'dsh-sanctions')
-  assert.equal(pkg.version, '0.1.4')
+  assert.equal(pkg.version, '0.1.5')
   assert.equal(pkg.license, 'Apache-2.0')
   assert.equal(pkg.type, 'module')
   assert.equal(pkg.main, './index.js')
@@ -352,7 +352,7 @@ test('manifest, exports, bundle patch, files and README claims are coherent', as
     './package.json': './package.json',
   })
   assert.deepEqual(pkg.dsh, { manifestVersion: 1, bundle: { patch: './cordis.patch.yml' }, capabilities: ['tools:register'] })
-  assert.equal(pkg.engines.node, '>=24.9.0 <25')
+  assert.equal(pkg.engines.node, '>=24.9.0 <25 || >=26.13.1')
   assert.equal(pkg.engines.dsh, '>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0')
   assert.match(pkg.scripts.test, /node --test/)
   assert.match(pkg.scripts.check, /node --test/)
