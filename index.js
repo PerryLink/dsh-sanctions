@@ -210,11 +210,8 @@ function runScreen(input) {
 // Tool
 // ---------------------------------------------------------------------------
 
-function mergeSignals(fiberSignal, execSignal) {
-  const signals = [fiberSignal, execSignal].filter(Boolean)
-  if (signals.length === 0) return undefined
-  if (signals.length === 1) return signals[0]
-  return typeof AbortSignal.any === 'function' ? AbortSignal.any(signals) : signals[0]
+function isAborted(fiberSignal, execSignal) {
+  return Boolean(fiberSignal?.aborted || execSignal?.aborted)
 }
 
 function makeScreenTool(fiberSignal) {
@@ -250,8 +247,7 @@ function makeScreenTool(fiberSignal) {
     },
     async execute(args, exec) {
       try {
-        const signal = mergeSignals(fiberSignal, exec?.signal)
-        if (signal?.aborted) return { ok: false, error: 'sanctions_screen aborted' }
+        if (isAborted(fiberSignal, exec?.signal)) return { ok: false, error: 'sanctions_screen aborted' }
         return runScreen(inputObject(args))
       } catch (error) {
         return { ok: false, error: errorText(error) }
@@ -270,7 +266,7 @@ function makeScreenTool(fiberSignal) {
  */
 export function apply(ctx) {
   const fiberSignal = ctx?.fiber?.signal
-  if (fiberSignal?.aborted) return
+  if (ctx?.fiber?.isDisposed || fiberSignal?.aborted) return
   const tool = makeScreenTool(fiberSignal)
   ctx.effect(() => {
     const dispose = ctx.tools.register(tool)

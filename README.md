@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 纯内存离线计算、零运行时依赖、无网络请求、无落盘
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · 纯内存离线计算、零运行时依赖、无网络请求、无落盘
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -15,7 +15,7 @@ DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 
 
 ### 装完后第一句试试
 
-> 使用 dsh-sanctions 对当前工作区执行一次快速检查并输出结构化摘要。
+> 用 `sanctions_screen` 对照本地清单快照预检交易对手方名单，输出 Markdown 报告与 9 类误报复核提示。
 
 ## 简介
 
@@ -85,8 +85,8 @@ node --test tests/*.test.mjs
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.4.0-rc.1 <0.5.0-0` |
-| Node.js | `>=24.9.0 <25 || >=26.13.1` |
+| DeepSeek Harness | `>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式） |
+| Node.js | `^24.22.3 \|\| >=26.13.1` |
 | 运行时依赖 | 无（零运行时依赖、纯 JS ESM、无需构建） |
 | 平台 | 所有支持 DSH 的桌面与服务器环境 |
 
